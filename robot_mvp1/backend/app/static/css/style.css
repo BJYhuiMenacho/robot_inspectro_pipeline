@@ -1,0 +1,129 @@
+html, body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #1a1a24;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr; /* Divide la pantalla en dos grandes bloques horizontales */
+    gap: 15px;
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.card {
+    background: #252538;
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid #3d3d5c;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+h2 {
+    margin-top: 0;
+    color: #00ffcc;
+    border-bottom: 2px solid #3d3d5c;
+    padding-bottom: 8px;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+/* Columna Izquierda - Ocupa todo el alto para el área de Video */
+.video-column {
+    height: 100%;
+}
+
+.video-container {
+    background: #000;
+    flex-grow: 1;
+    border-radius: 5px;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+}
+
+#live-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Columna Derecha - Contiene los dos paneles apilados de forma vertical regular */
+.telemetry-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: 100%;
+}
+
+.metrics-panel {
+    height: 45%; /* Controla la proporción de la mitad superior */
+    display: flex;
+    flex-direction: column;
+}
+
+.imu-panel {
+    height: 55%; /* Controla la proporción de la mitad inferior */
+    display: flex;
+    flex-direction: column;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    flex-grow: 1;
+}
+
+.metric-box {
+    background: #1e1e2f;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    border-left: 4px solid #00ffcc;
+    display: flex;
+    align-items: center;
+}
+
+.laser-control {
+    margin-top: 10px;
+}
+
+#btn-laser {
+    width: 100%;
+    padding: 12px;
+    border-radius: 5px;
+    background: #00ffcc;
+    color: #1a1a24;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+#btn-laser.active {
+    background: #ff3366;
+    color: #fff;
+}
+
+/* Contenedor exclusivo para WebGL */
+#canvas-container {
+    width: 100%;
+    flex-grow: 1;
+    background: #09090f;
+    border-radius: 5px;
+    overflow: hidden;
+    min-height: 0; /* Evita que el lienzo desborde de forma vertical */
+}
